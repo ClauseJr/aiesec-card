@@ -19,8 +19,8 @@
     </div>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#invitation">Invitation</a>
-      <a href="#location">Location</a>
-      <a href="#details">Details</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#location">Venue</a>
       <a href="#agenda">Agenda</a>
       <a href="#rsvp">RSVP</a>
     </nav>
@@ -110,13 +110,6 @@
         Join WhatsApp Group
       </a>
 
-      <button
-        type="button"
-        class="invitation-action invitation-rsvp"
-        id="invitationRsvpButton"
-      >
-        Continue to RSVP
-      </button>
 
     </div>
 
@@ -125,6 +118,278 @@
   </div>
 </section>
 
+
+<!-- COUNTDOWN SECTION -->
+<section class="countdown-section section-shell" id="countdown">
+
+    <div class="countdown-content reveal">
+
+        <h2 class="countdown-title">
+            Counting Down
+        </h2>
+
+        <p class="countdown-description">
+            The moments are drawing closer. We look forward to
+            celebrating with you.
+        </p>
+
+        <div class="countdown-timer" id="countdownTimer"
+             data-date="2027-01-30T17:30:00+03:00">
+
+            <div class="countdown-item">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <span class="countdown-separator">:</span>
+
+            <div class="countdown-item">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <span class="countdown-separator">:</span>
+
+            <div class="countdown-item">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <span class="countdown-separator">:</span>
+
+            <div class="countdown-item">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p class="countdown-footer">
+            Like radaaaaa bro, mbona umiss. Waiting to see you there!!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- VENUE SECTION -->
+<section class="venue-section section-shell section-light" id="location">
+
+    <div class="venue-container reveal">
+
+        <div class="venue-heading">
+
+            <h2>
+                Location and Venue.
+            </h2>
+
+            <p class="muted-copy">
+                Join us at our carefully selected venue as we come
+                together to celebrate leadership, friendship and
+                the AIESEC experience.
+            </p>
+        </div>
+
+
+        <div class="venue-grid">
+
+            <!-- GOOGLE MAP -->
+            <div class="venue-map-wrapper">
+
+                <iframe
+                    id="venueMap"
+                    src="https://www.google.com/maps?q=Kenyatta%20University%2C%20Nairobi%2C%20Kenya&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Dinner venue location map">
+                </iframe>
+
+            </div>
+
+
+            <!-- VENUE INFORMATION -->
+            <div class="venue-information">
+
+                <h3 class="venue-name editable" data-edit="venueName">
+                    Venue:
+                </h3>
+
+                <p class="venue-address editable" data-edit="venueAddress">
+                    Golden Tulip, Westlands, Nairobi, Kenya.
+                </p>
+
+                <div class="venue-details">
+
+                    <div class="venue-detail">
+                        <span class="venue-detail-icon"><img src="assets/images/location.png" ></span>
+
+                        <div>
+                            <small>LOCATION</small>
+                            <strong>Nairobi, Kenya</strong>
+                        </div>
+                    </div>
+
+                    <div class="venue-detail">
+                        <span class="venue-detail-icon"><img src="assets/images/time.png" ></span>
+
+                        <div>
+                            <small>ARRIVAL TIME</small>
+                            <strong>5:30 PM</strong>
+                        </div>
+                    </div>
+
+                    <div class="venue-detail">
+                        <span class="venue-detail-icon"><img src="assets/images/repeate.png" ></span>
+
+                        <div>
+                            <small>OCCASION</small>
+                            <strong>Annual Stakeholder's Dinner</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Nairobi+Kenya"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="button button-gold venue-directions">
+
+                    Get Directions
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AGENDA SECTION -->
+<section class="agenda-section section-shell section-light" id="agenda">
+
+    <div class="agenda-container">
+
+        <div class="agenda-heading reveal">
+
+            <h2>
+              THE DINNER AGENDA
+            </h2>
+
+            <p class="muted-copy">
+                Every moment has been thoughtfully planned.
+                Here is what awaits you throughout the evening.
+            </p>
+
+        </div>
+
+
+        <div class="timeline reveal">
+
+            <article class="timeline-item">
+
+                <div class="timeline-time">7:30 PM</div>
+
+                <div class="timeline-marker">
+                    <span class="timeline-dot"></span>
+                </div>
+
+                <div class="timeline-content">
+                    <h3>Guest Arrival & Welcome</h3>
+                    <p>
+                        Welcome, registration and settling in.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="timeline-item">
+
+                <div class="timeline-time">8:00 PM</div>
+
+                <div class="timeline-marker">
+                    <span class="timeline-dot"></span>
+                </div>
+
+                <div class="timeline-content">
+                    <h3>Opening Ceremony</h3>
+                    <p>
+                        Official opening, introductions and welcome remarks.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="timeline-item">
+
+                <div class="timeline-time">9:30 PM</div>
+
+                <div class="timeline-marker">
+                    <span class="timeline-dot"></span>
+                </div>
+
+                <div class="timeline-content">
+                    <h3>Dinner & Connection</h3>
+                    <p>
+                        An opportunity to connect, network and enjoy
+                        the evening together.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="timeline-item">
+
+                <div class="timeline-time">10:30 PM</div>
+
+                <div class="timeline-marker">
+                    <span class="timeline-dot"></span>
+                </div>
+
+                <div class="timeline-content">
+                    <h3>Awards & Recognition</h3>
+                    <p>
+                        Celebrating the people, contributions and
+                        achievements of our community.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="timeline-item">
+
+                <div class="timeline-time">11:00 PM</div>
+
+                <div class="timeline-marker">
+                    <span class="timeline-dot"></span>
+                </div>
+
+                <div class="timeline-content">
+                    <h3>Closing & Celebration</h3>
+                    <p>
+                        Closing remarks, photographs and final moments.
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
 
 
     <section class="rsvp-section section-shell" id="rsvp">
@@ -193,7 +458,6 @@
                     <option value="">Select your category</option>
                     <option value="AIESEC Member">AIESEC Member</option>
                     <option value="AIESEC Alumni">AIESEC Alumni</option>
-                    <option value="AIESEC Member">Non AIESECer/Friend of AIESEC</option>
                     <option value="AIESEC Alumni">Patron</option>
                 </select>
             </div>

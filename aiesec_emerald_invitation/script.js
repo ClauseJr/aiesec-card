@@ -18,7 +18,6 @@ const aiesecStatus = document.getElementById("aiesecStatus");
 const membershipTypeGroup = document.getElementById("membershipTypeGroup");
 const membershipType = document.getElementById("membershipType");
 
-const invitationRsvpButton = document.getElementById("invitationRsvpButton");
 
 let rsvpNavigationUnlocked = false;
 
@@ -419,20 +418,76 @@ aiesecStatus.addEventListener("change", () => {
     }
 });
 
-invitationRsvpButton.addEventListener("click", (event) => {
-  event.preventDefault();
 
-  if (rsvpNavigationUnlocked) return;
 
-  // Unlock normal page scrolling.
-  rsvpNavigationUnlocked = true;
+/* =========================================
+   DINNER COUNTDOWN
+========================================= */
 
-  document.documentElement.classList.remove("invitation-locked");
-  document.body.classList.remove("invitation-locked");
+const countdownTimer = document.getElementById("countdownTimer");
 
-  // Smoothly take the visitor to the RSVP section.
-  document.getElementById("rsvp").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-});
+if (countdownTimer) {
+
+    const eventDate = new Date(
+        countdownTimer.dataset.date
+    ).getTime();
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    function updateCountdown() {
+
+        const now = new Date().getTime();
+        const difference = eventDate - now;
+
+        if (difference <= 0) {
+
+            daysElement.textContent = "00";
+            hoursElement.textContent = "00";
+            minutesElement.textContent = "00";
+            secondsElement.textContent = "00";
+
+            countdownTimer.innerHTML = `
+                <div class="countdown-item">
+                    <span>✦</span>
+                    <small>THE CELEBRATION IS HERE</small>
+                </div>
+            `;
+
+            clearInterval(countdownInterval);
+            return;
+        }
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        daysElement.textContent = String(days).padStart(2, "0");
+        hoursElement.textContent = String(hours).padStart(2, "0");
+        minutesElement.textContent = String(minutes).padStart(2, "0");
+        secondsElement.textContent = String(seconds).padStart(2, "0");
+
+    }
+
+    updateCountdown();
+
+    const countdownInterval = setInterval(
+        updateCountdown,
+        1000
+    );
+
+}
