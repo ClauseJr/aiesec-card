@@ -359,6 +359,62 @@ noButton.addEventListener("touchstart", (event) => {
   passive: false
 });
 
+const changeResponseButton =
+    document.getElementById("changeResponse");
+
+changeResponseButton.addEventListener("click", () => {
+
+    // Reset response state
+    responseChosen = false;
+    noAttempts = 0;
+
+    // Restore both RSVP buttons
+    rsvpArena.hidden = false;
+    playfulHint.hidden = false;
+
+    yesButton.hidden = false;
+    noButton.hidden = false;
+
+    // Restore No button appearance and position
+    noButton.textContent = "No, I can't attend";
+
+    noButton.style.left = "";
+    noButton.style.top = "";
+    noButton.style.transform = "";
+
+    noButton.classList.remove("decline-ready");
+
+    // Reset attendance form
+    attendanceForm.reset();
+
+    attendanceFormWrap.hidden = true;
+
+    // Reset membership selection
+    membershipTypeGroup.hidden = true;
+    membershipType.disabled = true;
+    membershipType.required = false;
+    membershipType.value = "";
+
+    // Clear form messages
+    formStatus.textContent = "";
+
+    const responseMessage =
+        document.getElementById("responseMessage");
+
+    responseMessage.hidden = true;
+
+    // Restore original playful hint
+    playfulHint.textContent =
+        'Psst… the "No" button is feeling a little shy.';
+
+    // Return to the RSVP options
+    document.getElementById("rsvp").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
 // --------------------------------------------------
 // ATTENDANCE FORM SUBMISSION
 // --------------------------------------------------
@@ -411,9 +467,11 @@ attendanceForm.addEventListener("submit", async (event) => {
 aiesecStatus.addEventListener("change", () => {
     if (aiesecStatus.value === "Yes") {
         membershipTypeGroup.hidden = false;
+        membershipType.disabled = false;
         membershipType.required = true;
     } else {
         membershipTypeGroup.hidden = true;
+        membershipType.disabled = true;
         membershipType.required = false;
         membershipType.value = "";
     }
