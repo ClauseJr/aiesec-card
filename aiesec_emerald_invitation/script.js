@@ -31,8 +31,6 @@ let responseChosen = false;
 // INITIAL INVITATION LOCK
 // --------------------------------------------------
 
-document.documentElement.classList.add("invitation-locked");
-document.body.classList.add("invitation-locked");
 
 music.volume = 0.25;
 music.loop = true;
@@ -76,32 +74,35 @@ window.addEventListener("keydown", (event) => {
 // OPEN INVITATION
 // --------------------------------------------------
 
-openInvitation.addEventListener("click", async (event) => {
-  event.preventDefault();
+openInvitation.addEventListener("click", (event) => {
+    event.preventDefault();
 
-  if (invitationOpened) return;
+    if (invitationOpened) return;
 
-  invitationOpened = true;
+    invitationOpened = true;
 
-  document.documentElement.classList.remove("invitation-locked");
-  document.body.classList.remove("invitation-locked");
+    // Unlock scrolling only after the delegate clicks
+    rsvpNavigationUnlocked = true;
 
-  musicControl.hidden = false;
+    // Reveal music controls
+    musicControl.hidden = false;
 
-  // Start music softly.
-  try {
-    await music.play();
-    musicStarted = true;
-  } catch (error) {
-    console.info("Music could not start:", error);
-  }
+    // Start background music
+    music.play()
+        .then(() => {
+            musicStarted = true;
+        })
+        .catch(error => {
+            console.info("Music could not start:", error);
+        });
 
-  // Smoothly enter the invitation.
-  document.getElementById("invitation").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+    // Smoothly scroll to the invitation
+    document.getElementById("invitation").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 });
+
 
 // --------------------------------------------------
 // USER-CONTROLLED MUSIC VOLUME

@@ -15,16 +15,6 @@
   --content: 1120px;
 }
 
-html.invitation-locked,
-body.invitation-locked {
-    height: 100%;
-    overflow: hidden !important;
-    overscroll-behavior: none;
-}
-
-body.invitation-locked {
-    touch-action: none;
-}
 
 * { box-sizing: border-box; }
 
@@ -1007,6 +997,10 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
 }
 
 @media (max-width: 760px) {
+  .hero-logo {
+    width: 90px;
+    height: 45px;
+  }
     .footer-brand-lockup {
         gap: 1px;
     }
