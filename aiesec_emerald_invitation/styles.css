@@ -792,59 +792,82 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
   text-align: left;
 }
 
-.attendance-form-wrap[hidden] {
-  display: none;
+
+/* =========================================
+   ATTENDANCE FORM - WHITE THEME
+========================================= */
+
+.attendance-form-wrap {
+    max-width: 480px;
+    width: 100%;
+    margin: 40px auto 0;
+    text-align: left;
 }
 
 #attendanceForm {
-  display: grid;
-  gap: 14px;
-  padding: 32px;
-  border: 1px solid #c9a34a80;
-  background: rgba(255, 255, 255, 0.04);
+    display: grid;
+    gap: 14px;
+    padding: 32px;
+    border: 1px solid #c9a34a80;
+    background: #fffefa;
+    border-radius: 3px;
+    box-shadow: 0 15px 40px #00000018;
 }
 
 #attendanceForm h3 {
-  font-family: var(--serif);
-  font-size: 30px;
-  color: var(--gold-light);
-  margin: 0;
+    font-family: var(--serif);
+    font-size: 30px;
+    color: var(--emerald);
+    margin: 0;
 }
 
 #attendanceForm p {
-  color: #d2ddd5;
-  line-height: 1.7;
+    color: #59635c;
+    line-height: 1.7;
 }
 
 #attendanceForm label {
-  color: var(--gold-light);
-  font-size: 12px;
-  letter-spacing: 1px;
+    color: var(--emerald);
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
-#attendanceForm input:not([type="hidden"]) {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  background: transparent;
-  border: 1px solid #c9a34a70;
-  color: white;
-  font: inherit;
-  outline: none;
+#attendanceForm input:not([type="hidden"]),
+#attendanceForm select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #d5d8d0;
+    color: #27342b;
+    font: inherit;
+    outline: none;
+    border-radius: 2px;
 }
 
-#attendanceForm input:focus {
-  border-color: var(--gold-light);
+#attendanceForm input:focus,
+#attendanceForm select:focus {
+    border-color: var(--gold);
+}
+
+#attendanceForm input::placeholder {
+    color: #a0a69f;
 }
 
 #attendanceForm button {
-  margin-top: 12px;
+    margin-top: 12px;
 }
 
 #formStatus {
-  font-size: 13px;
-  margin: 0;
+    color: var(--emerald);
+    font-size: 13px;
+    margin: 0;
 }
+
+.attendance-form-wrap[hidden] {
+    display: none;
+}
+
 .playful-hint { color: #8fa99a; font-size: 10px; margin: 20px 0 0; }
 .response-message { margin: 34px auto 0; padding: 28px; border: 1px solid #c9a34a75; background: #ffffff08; animation: reveal .45s ease both; }
 .response-icon { color: var(--gold-light); font-size: 25px; }
@@ -1105,4 +1128,84 @@ html {
 
 #invitation {
     scroll-margin-top: 0;
+}
+/* =========================================
+   POST-SUBMISSION CONFIRMATION - WHITE THEME
+========================================= */
+
+#attendanceForm[hidden],
+#postSubmissionMessage[hidden] {
+    display: none;
+}
+
+.post-submission-message {
+    max-width: 480px;
+    width: 100%;
+    margin: 40px auto 0;
+    padding: 35px 30px;
+    text-align: center;
+    border: 1px solid #c9a34a80;
+    background: #fffefa;
+    border-radius: 3px;
+    box-shadow: 0 15px 40px #00000018;
+    animation: reveal 0.6s ease both;
+}
+
+.success-icon {
+    color: var(--emerald);
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.post-submission-message h3 {
+    font-family: var(--serif);
+    color: var(--emerald);
+    margin-bottom: 15px;
+    width: 100%;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+}
+
+.post-submission-message > p {
+    color: #59635c;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.whatsapp-invitation {
+    margin-top: 30px;
+    padding: 25px 18px;
+    border: 1px solid #c9a34a80;
+    background: #f8f7f2;
+    border-radius: 2px;
+}
+
+.whatsapp-invitation h4 {
+    font-family: var(--serif);
+    color: var(--emerald);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.whatsapp-invitation p {
+    color: #59635c;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.whatsapp-invitation .invitation-whatsapp {
+    color: var(--white);
+    background: var(--emerald);
+    border-color: var(--gold);
+    width: 100%;
+}
+
+.whatsapp-invitation .invitation-whatsapp:hover {
+    background: var(--emerald);
+    color: var(--white);
+    border-color: var(--emerald);
 }

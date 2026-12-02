@@ -18,6 +18,9 @@ const aiesecStatus = document.getElementById("aiesecStatus");
 const membershipTypeGroup = document.getElementById("membershipTypeGroup");
 const membershipType = document.getElementById("membershipType");
 
+const postSubmissionMessage = document.getElementById(
+    "postSubmissionMessage"
+);
 
 let rsvpNavigationUnlocked = false;
 
@@ -444,14 +447,17 @@ attendanceForm.addEventListener("submit", async (event) => {
       throw new Error("Form submission failed.");
     }
 
-    formStatus.textContent =
-      "Your attendance has been confirmed. Thank you!";
+    // Hide the form after successful submission.
+    attendanceForm.hidden = true;
 
-    submitButton.textContent = "Confirmed";
+    // Display the confirmation and WhatsApp invitation.
+    postSubmissionMessage.hidden = false;
 
-    // Keep the visitor on the invitation so they can
-    // continue exploring and reach the end of the page.
-    attendanceForm.reset();
+    // Smoothly bring the confirmation into view.
+    postSubmissionMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
   } catch (error) {
     formStatus.textContent =
